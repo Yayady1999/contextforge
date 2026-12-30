@@ -72,7 +72,7 @@ def load_gitignore_spec(repo_root: Path, extra_patterns: list[str] | None = None
             pass
     if extra_patterns:
         lines.extend(extra_patterns)
-    return pathspec.PathSpec.from_lines("gitwildmatch", lines)
+    return pathspec.PathSpec.from_lines("gitignore", lines)
 
 
 def scan_repository(
