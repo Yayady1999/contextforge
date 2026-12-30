@@ -173,12 +173,14 @@ def test_cli_commands(sample_repo: Path) -> None:
     assert runner.invoke(cli_app, ["prepare", "Implement refresh tokens", "--budget", "12000", "--path", str(sample_repo)]).exit_code == 0
     assert runner.invoke(cli_app, ["export", "--format", "markdown", "--path", str(sample_repo)]).exit_code == 0
     assert runner.invoke(cli_app, ["update", str(sample_repo)]).exit_code == 0
+    assert runner.invoke(cli_app, ["eval", "authentication", "--path", str(sample_repo)]).exit_code == 0
     assert runner.invoke(cli_app, ["graph", str(sample_repo)]).exit_code == 0
 
 
 def test_fastapi_endpoints(sample_repo: Path) -> None:
     client = TestClient(create_app(sample_repo))
     assert client.get("/health").status_code == 200
+    assert client.get("/api/config").status_code == 200
     assert client.post("/api/index", json={"incremental": True}).status_code == 200
     st = client.get("/api/status")
     assert st.status_code == 200
