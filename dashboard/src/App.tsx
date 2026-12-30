@@ -223,6 +223,11 @@ export default function App() {
                 <option value="text">Text</option>
               </select>
               <button className="primary" onClick={runPrepare} disabled={busy}>Generate</button>
+              {rendered && (
+                <button className="nav-btn active" onClick={() => void navigator.clipboard?.writeText(rendered)}>
+                  Copy
+                </button>
+              )}
             </div>
             <pre>{rendered || 'Click Generate to build a token-optimized context package.'}</pre>
           </section>
