@@ -76,6 +76,10 @@ def create_app(repo_root: Path | str = ".") -> FastAPI:
     def repo_status() -> RepoStatus:
         return engine.status()
 
+    @app.get("/api/config")
+    def get_config() -> dict[str, object]:
+        return engine.config.model_dump()
+
     @app.get("/api/files")
     def list_files() -> list[dict[str, object]]:
         return [f.model_dump() for f in engine.store.list_files()]
