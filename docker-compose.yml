@@ -1,0 +1,9 @@
+services:
+  contextforge:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/repo
+    environment:
+      - PYTHONUNBUFFERED=1
