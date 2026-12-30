@@ -177,4 +177,5 @@ class ContextForgeConfig(BaseModel):
     llm_provider: str = "none"
     llm_model: str | None = None
     allow_external_llm: bool = False
+    default_format: ExportFormat = ExportFormat.markdown
     extra_ignore_patterns: list[str] = Field(default_factory=list)
