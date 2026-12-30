@@ -165,6 +165,21 @@ def graph(
         engine.close()
 
 
+@app.command(name="eval")
+def eval_cmd(
+    query: str = typer.Argument(..., help="Query to evaluate retrieval quality for"),
+    budget: int = typer.Option(12000, "--budget", "-b", help="Token budget"),
+    path: Path = typer.Option(Path("."), "--path", "-p", help="Repository path"),
+) -> None:
+    """Evaluate retrieval quality, redundancy, token utilization, and latency."""
+    engine = ContextForgeEngine(path)
+    try:
+        metrics = engine.evaluate(query, token_budget=budget)
+        typer.echo(metrics.model_dump_json(indent=2))
+    finally:
+        engine.close()
+
+
 @app.command()
 def serve(
     host: str = typer.Option("127.0.0.1", "--host", help="Bind host"),
