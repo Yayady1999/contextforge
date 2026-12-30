@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Use `gitignore` pattern factory in `pathspec` to remove deprecation warnings.
+- Expand sensitive file exclusions (`*.p8`, `auth.json`, `*.tfstate`, `*.tfvars`).
+- Add `default_format` to `ContextForgeConfig` and `GENERATED_AT` header in plain text exports.
+- Add `contextforge eval` CLI command and `GET /api/config` REST endpoint.
+- Add dashboard Copy-to-Clipboard button and button hover/disabled transitions.
+- Configure `asyncio_default_fixture_loop_scope = "function"` in `pyproject.toml`.
+
 ## 0.1.0 — 2026-12-30
 
 - Initial open-source release of **ContextForge**.
