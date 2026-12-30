@@ -13,6 +13,7 @@ def export_context(package: ContextPackage, fmt: ExportFormat = ExportFormat.mar
         lines = [
             f"TASK: {package.task}",
             f"INTENT: {package.task_profile.intent}",
+            f"GENERATED_AT: {package.generated_at}",
             f"TOKENS: {package.used_tokens} / {package.token_budget} ({package.utilization * 100:.1f}%)",
             f"FILES: {len(package.items)} (excluded={package.excluded_count}, deduplicated={package.deduplicated_count})",
             "",
